@@ -39,18 +39,22 @@
     </div>
   </div>
 
-  <script id="session-data" type="application/json">{{SESSION_DATA}}</script>
+  <div id="pi-scripts" hidden>
+    <script id="session-data" type="application/json">{{SESSION_DATA}}</script>
 
-  <!-- Vendored libraries -->
-  <script>{{MARKED_JS}}</script>
-  <script>{{MARKED_CJK_FRIENDLY_JS}}</script>
+    <!-- Vendored libraries -->
+    <script>{{MARKED_JS}}</script>
+    <script>{{MARKED_CJK_FRIENDLY_JS}}</script>
 
-  <!-- highlight.js -->
-  <script>{{HIGHLIGHT_JS}}</script>
+    <!-- highlight.js -->
+    <script>{{HIGHLIGHT_JS}}</script>
 
-  <!-- Main application code -->
-  <script>
+    <!-- Main application code -->
+    <script>
 {{JS}}
-  </script>
+    </script>
+    <!-- Re-create inert scripts when the page is mounted via innerHTML (e.g. GitHub PR Artifacts preview). -->
+    <img hidden alt="" src="data:," onerror="if(!window.__piSessionInit){for(const s of this.parentNode.querySelectorAll('script:not([type])')){const c=document.createElement('script');c.textContent=s.textContent;s.replaceWith(c);}}this.remove();">
+  </div>
 </body>
 </html>

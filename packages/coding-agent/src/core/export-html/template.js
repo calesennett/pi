@@ -1,5 +1,6 @@
     (function() {
       'use strict';
+      window.__piSessionInit = true;
 
       // ============================================================
       // DATA LOADING
